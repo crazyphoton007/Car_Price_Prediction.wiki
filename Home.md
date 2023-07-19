@@ -13,3 +13,5 @@ Warning in install.packages :
 A version of this package for your version of R might be available elsewhere,
 see the ideas at
 https://cran.r-project.org/doc/manuals/r-patched/R-admin.html#Installing-packages
+install.packages("bslib", repos = "http://cran.r-project.org")
+
