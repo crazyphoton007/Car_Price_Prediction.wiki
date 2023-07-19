@@ -1,4 +1,4 @@
-[rsc-session] Content GUID: a4a23dad-cc8e-48a1-a8a0-c86e167fd80e
+2023/07/19 3:43:44 PM: [rsc-session] Content GUID: a4a23dad-cc8e-48a1-a8a0-c86e167fd80e
 2023/07/19 3:43:44 PM: [rsc-session] Content ID: 493
 2023/07/19 3:43:44 PM: [rsc-session] Bundle ID: 3691
 2023/07/19 3:43:44 PM: Running on host: ip-10-147-161-192
@@ -47,3 +47,42 @@
 2023/07/19 3:43:57 PM: ✔ tibble 3.1.8 ✔ dplyr 1.1.0
 2023/07/19 3:43:57 PM: ✔ tidyr 1.3.0 ✔ stringr 1.5.0
 2023/07/19 3:43:57 PM: ✔ readr 2.1.4 ✔ forcats 1.0.0
+2023/07/19 3:43:57 PM: ── Conflicts ────────────────────────────────────────── tidyverse_conflicts() ──
+2023/07/19 3:43:57 PM: ✖ dplyr::filter() masks stats::filter()
+2023/07/19 3:43:57 PM: ✖ dplyr::lag() masks stats::lag()
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: Attaching package: ‘rlang’
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: The following objects are masked from ‘package:purrr’:
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: %@%, flatten, flatten_chr, flatten_dbl, flatten_int, flatten_lgl,
+2023/07/19 3:43:57 PM: flatten_raw, invoke, splice
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: Attaching package: ‘data.table’
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: The following object is masked from ‘package:rlang’:
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: :=
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: The following objects are masked from ‘package:dplyr’:
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: between, first, last
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: The following object is masked from ‘package:purrr’:
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: transpose
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: Attaching package: ‘tinytex’
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: The following object is masked from ‘package:rlang’:
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:57 PM: check_installed
+2023/07/19 3:43:57 PM:
+2023/07/19 3:43:58 PM: Found '/opt/rstudio-connect/mnt/tmp/.TinyTeX/bin/x86_64-linux/tlmgr', which indicates a LaTeX distribution may have existed in the system.
+2023/07/19 3:43:58 PM: Error in tinytex::install_tinytex() :
+2023/07/19 3:43:58 PM: If you want to force installing TinyTeX anyway, use tinytex::install_tinytex(force = TRUE).
+2023/07/19 3:43:58 PM: Shiny application exiting ...
+2023/07/19 3:43:58 PM: Calls: local ... tryCatch -> tryCatchList -> tryCatchOne ->
+2023/07/19 3:43:58 PM: Execution halted
