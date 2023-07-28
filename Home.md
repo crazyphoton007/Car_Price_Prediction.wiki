@@ -274,7 +274,11 @@ interpolated_crop_upper <- paste("'",toupper(v_crop),"'",sep="",collapse=",")
 interpolated_country_upper <- paste("'",toupper(v_country),"'",sep="",collapse=",") # not in use
 
 
+crop_v <- c("Corn", "Soybean", "Cotton", "Wheat", "Canola")
 
+crop_years <- c(2022, 2023)
+
+for (curr_year in crop_years) {
 
 entry_query <- sqlInterpolate(ANSI(), entry_sql, 
                               crop=SQL(interpolated_crop), 
@@ -397,13 +401,14 @@ entry_dt_trait<-entry_dt_trait_1[
 ] 
 
 
-trait_file <- 'velocity_product_performance_detail.txt'
+trait_file <- paste0('velocity_product_performance_detail_', curr_year, '.txt')
 fwrite(entry_dt_trait,paste0(app_dir,'/',trait_file),sep="\t")
 
 
 
 put_latest(trait_file,app_dir)
 
+}
 
 
 
