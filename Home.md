@@ -1,3 +1,20 @@
+# install.packages("here")
+library(here)
+library(jsonlite)
+library(data.table)
+library(bigrquery)
+library(DBI)
+# library(base64)
+# library(RCurl)
+library(dplyr)
+library(lubridate)
+library(aws.s3)
+# library(countrycode)
+# countrycode("South Africa",'country.name','iso3c')
+library(bit64)
+library(ggplot2)
+
+####################
 
 unify_column_name <- function(df,u_or_l='l',replacement_of_non_alnum='_') {
   setnames(df,names(df),gsub("[^[:alnum:]]+",
@@ -113,14 +130,22 @@ get_latest <- function (fileName,app_dir) {
 
 put_latest <- function (fileName,app_dir) {
   
- 
+  # targetBucket <- 'breeding-scratch-space'
+  # targetPath <- '/nntao/aws_transfer'
+  # targetBucket <- 'breeding-perm-space'
+  # targetPath <- '/projects/nabd/shared/data/R_SHINY/product_performance_report'
+  
   targetBucket<-'bay-breeding-np-nadit-635590664227'
   targetPath <- '/applications/R_SHINY/product_performance'
   
   savedObject <- paste0(app_dir,'/',fileName)
   targetObject <- paste0(targetPath,'/',fileName)
   
-
+  # h<-head_object(targetObject, bucket = targetBucket)
+  # 
+  # # etag <- unlist(list(attributes(h)[["etag"]]))
+  # 
+  # last_modified <- unlist(list(attributes(h)[["last-modified"]]))
   last_modified <- as.character(file.info(savedObject)$ctime)
   
   timestampfile <-paste0(app_dir,'/',fileName,"_last_modified_",".txt")
@@ -208,7 +233,10 @@ data.table(c=c('answermethod','answermethod','answermethod','answermethod','answ
            v=c('P','S','E','I','U'),
            r=1:5)
 )
-
+# data.table(c=c('region','region','region','region','region','region','region','region','region'),
+#            k=c('US','North America','Brazil','Africa','Asia','EME','LAS','LAN','Canada'),
+#            v=c('North America','North America','Brazil','Africa','Asia','EME','LAS','LAN','North America')
+#            )
 
 
 trait_dt <- rbind(data.table(
@@ -233,8 +261,6 @@ country_region_dt <- data.table(country=c('Brazil','Bangladesh','Paraguay','Indi
 
 
 
-#   conversion_factor=c(1,1,1)
-# )
 
 
 uom_file <- 'unit_conversion.txt'
@@ -242,35 +268,43 @@ get_latest(uom_file,app_dir)
 
 
 unit_dt <- fread(paste0(app_dir,"/","unit_conversion.txt",na.strings = ""))[
-  ][,REGION:=ifelse(is.na(REGION),'NA',REGION)]
+][,REGION:=ifelse(is.na(REGION),'NA',REGION)]
 unify_column_name(unit_dt,'l')
 
 
 
 crop_v<-c("OSR-Canola","Cotton","Wheat")
-
+# crop <- 'Wheat'
+# crop <-'Cotton'
+# country_v <- c('United States of America','Canada','South Africa','Brazil', 'India','Paraguay','Bangladash')
+# country_v <- c('South Africa')
 country_v <- c('United States of America','Canada')
 
+# ctry <- country_v[3]
+# entry_sql_file <- paste0(app_dir,'/','gcp_velocity_entry_performance_data_1.sql')
+# entry_sql_file <- paste0(app_dir,'/','gcp_velocity_entry_performance_data_1a.sql')
 entry_sql_file <- paste0(app_dir,'/','gcp_velocity_entry_performance_data.sql')
 entry_sql <- readr::read_file(entry_sql_file)
+# entry_query <- sqlInterpolate(ANSI(), entry_sql, crop=crop, country=ctry, planting_year=curr_year)
+# entry_query <- sqlInterpolate(ANSI(), entry_sql, crop=crop, planting_year=curr_year)
 
 
+# v_crop<-crop_v
 
-v_crop<-crop_v
- # v_crop<-c("Cotton")
- # v_crop<-c("Wheat")
+# v_crop<-c("Cotton")
+v_crop<-c("Wheat")
 interpolated_crop <- paste("'",v_crop,"'",sep="",collapse=",")
 # v_country<-c("South Africa")
 v_country <- country_v
 interpolated_country <- paste("'",v_country,"'",sep="",collapse=",")
 v_questioncode<-c("ACHDT"
-                   ,"MST"
+                  ,"MST"
                   ,"MST_BE"
                   ,"MST_SA"
                   ,"PLTDT"
                   ,"TWT"
                   ,"TWT_BE"
-                        ,"TWT_SA"
+                  ,"TWT_SA"
                   ,"TGWT"
                   ,"TGWT_SA"
                   ,"TGWT_BE"
@@ -278,15 +312,18 @@ v_questioncode<-c("ACHDT"
                   ,"GYLD_BE"
                   ,"GYLD_SA"
                   ,"LP"
-                   ,"SDCYLD_SA"
-                   ,"LYLD_SA"
+                  ,"SDCYLD_SA"
+                  ,"LYLD_SA"
                   ,"SDCYLD_BE"
                   ,"LYLD_BE"
-                  )
+)
 # v_questioncode<-c("PLTDT","ACHDT")
 interpolated_questioncode <- paste("'",v_questioncode,"'",sep="",collapse=",")
 interpolated_crop_upper <- paste("'",toupper(v_crop),"'",sep="",collapse=",")
 interpolated_country_upper <- paste("'",toupper(v_country),"'",sep="",collapse=",") # not in use
+
+
+
 
 entry_query <- sqlInterpolate(ANSI(), entry_sql, 
                               crop=SQL(interpolated_crop), 
@@ -295,7 +332,7 @@ entry_query <- sqlInterpolate(ANSI(), entry_sql,
                               questioncode=SQL(interpolated_questioncode),
                               # country_upper=SQL(interpolated_country_upper),
                               crop_upper=SQL(interpolated_crop_upper)
-                              )
+)
 entry_dt_0 <- bq_table_download(bq_dataset_query(
   "bcs-breeding-datasets.velocity",
   entry_query,
@@ -309,10 +346,6 @@ bigint="integer64"
 setDT(entry_dt_0)
 names(entry_dt_0)
 
-
-# z1<-entry_dt_0[!is.na(value),][,.N,.(ese_isdeactivated,ese_deactivationreason,ese_deactivationreason_coded,ea_isdeactivated,isdeactivated_dsr,isdeactivated_qaqc,reason_dsr,reason_qaqc)
-#                            ][order(ese_isdeactivated,ese_deactivationreason,ese_deactivationreason_coded,ea_isdeactivated,isdeactivated_dsr,isdeactivated_qaqc,reason_dsr,reason_qaqc)
-#                              ]
 
 
 
@@ -331,105 +364,109 @@ entry_dt_1 <- merge(merge(merge(entry_dt_0,
                     by.y=c('k'),
                     all.x=TRUE
 )[
-  ][ea_isdeactivated=='false' | ea_isdeactivated=='False' | is.na(ea_isdeactivated), # needed to remove duplicate rows for same plot_id,questioncode; 
-                                                         # OK, it should not affect total plot_id counts
-    ][order(planting_year,plot_id,questioncode,product_name,brand_name,answermethod_lev,-value)
-    ][,`:=`(r=1:.N,t=.N), # try to remove duplicate rows with just different answermethod based on order in my_ref; if multiple value, take the max
-      .(planting_year,
-        field_name,homesite_name,county,state,county,regional_hub,
-        #market,
-        questioncode,
-        value,
-        #answermethod,
-        product_name,
-        brand_name,
-        plot_id)][
-          # ][t>1, # for inspection
-          ][r==1,
-            ]
+][ea_isdeactivated=='false' | ea_isdeactivated=='False' | is.na(ea_isdeactivated), # needed to remove duplicate rows for same plot_id,questioncode; 
+  # OK, it should not affect total plot_id counts
+][order(planting_year,plot_id,questioncode,product_name,brand_name,answermethod_lev,-value)
+][,`:=`(r=1:.N,t=.N), # try to remove duplicate rows with just different answermethod based on order in my_ref; if multiple value, take the max
+  .(planting_year,
+    field_name,homesite_name,county,state,county,regional_hub,
+    #market,
+    questioncode,
+    value,
+    #answermethod,
+    product_name,
+    brand_name,
+    plot_id)][
+      # ][t>1, # for inspection
+    ][r==1,
+    ]
 
 dim(entry_dt_1)
 
 
 
 entry_dt_2 <- entry_dt_1[
-                      ][((ese_isdeactivated=='False' | ese_isdeactivated=='false') & 
-                           (ea_isdeactivated=='False' | ea_isdeactivated=='false' | is.na(ea_isdeactivated)) &
-                           (isdeactivated_dsr=='False' | isdeactivated_dsr=='false' | is.na(isdeactivated_dsr)) &
-                           (isdeactivated_qaqc=='False' | isdeactivated_qaqc=='false' | is.na(isdeactivated_qaqc))
-                      ),]
+][((ese_isdeactivated=='False' | ese_isdeactivated=='false') & 
+     (ea_isdeactivated=='False' | ea_isdeactivated=='false' | is.na(ea_isdeactivated)) &
+     (isdeactivated_dsr=='False' | isdeactivated_dsr=='false' | is.na(isdeactivated_dsr)) &
+     (isdeactivated_qaqc=='False' | isdeactivated_qaqc=='false' | is.na(isdeactivated_qaqc))
+),]
 
 
 
 entry_dt_trait_0 <- entry_dt_2[
-  ][,in_use:=ifelse( (crops=='Cotton'), 
-                     # ifelse( ((substr(set_name,1,3)=='NTB') & (substr(product_name,1,2)=='DP')),1,0),
-                     ifelse( (substr(set_name,1,3)=='NTB'), 
-                             ifelse( !(stage=='CM') , 1, 
-                                     ifelse((stage=='CM') & (substr(product_name,1,2)=='DP'), 1, 0)),
-                             0),
-                     1), # may add other constraints for different crops
-    ][in_use==1,
-      ][,in_use:=NULL,
+][,in_use:=ifelse( (crops=='Cotton'), 
+                   # ifelse( ((substr(set_name,1,3)=='NTB') & (substr(product_name,1,2)=='DP')),1,0),
+                   ifelse( (substr(set_name,1,3)=='NTB'), 
+                           ifelse( !(stage=='CM') , 1, 
+                                   ifelse((stage=='CM') & (substr(product_name,1,2)=='DP'), 1, 0)),
+                           0),
+                   1), # may add other constraints for different crops
+][in_use==1,
+][,in_use:=NULL,
   # ][questioncode %in% c("MST","MST_BE","MST_SA","TWT","YLD","GYLD","GYLD_BE"),
-    ]
+]
 
 entry_dt_trait_1 <- merge(merge(entry_dt_trait_0,
-                          trait_dt,
-                          by.x=c("crops","questioncode"),
-                          by.y=c("crop","questioncode")
-                          )[,value:=as.numeric(value),],
-                          unit_dt,
-                          by.x=c("region","crops","uomcode"),
-                          by.y=c("region","crop","unit_old")
-                          )[
-                            ][,value:=round(value*adjustment,2),
-                              ]
-                          
-                          
+                                trait_dt,
+                                by.x=c("crops","questioncode"),
+                                by.y=c("crop","questioncode")
+)[,value:=as.numeric(value),],
+unit_dt,
+by.x=c("region","crops","uomcode"),
+by.y=c("region","crop","unit_old")
+)[
+][,value:=round(value*adjustment,2),
+]
+
+
 entry_dt_trait<-entry_dt_trait_1[
-# ][questioncode %in% v_questioncode,
-#     ][!(questioncode %in% c('PLTDT','ACHDT')),
-                             ][,
-                               # .(cnt_trait=.N,multi_trait=paste0(unique(value),collapse=","),
-                                 .(cnt_trait=.N,multi_trait=paste0(value,collapse=","),  # keep all values
-                                  v_trait=round(mean(as.numeric(value),na.rm = TRUE),2)
-                             ),.(regional_hub,crop_material_stage,cms,
-                                 # capacity_request_id,
-                                 crops,maturity,organization,season,country,
-                                 #market,
-                                 planting_year,
-                                 # set_name,
-                                 # iscontrol,
-                                 owners,
-                                 state,county,
-                                 # sub_site_id,
-                                 field_name,homesite_name,
-                                 # br_loc_ref_id,grower_name,
-                                 # ese_deactivationreason,
-                                 #  ese_deactivationreason_coded,ea_isdeactivated,isdeactivated_dsr,isdeactivated_qaqc,reason_dsr,reason_qaqc,
-                                 questioncode,
-                                 unit,
-                                 # ese_isdeactivated,
-                          ###entryid,sets_material_id,
-                                 # origin,pedigree,
-                                 product_name,brand_name,
-                                 prod_type,
-                                 #cm_rm,
-                          product_rm,
-                                 stack_abbreviation,stack_description,
-                          ###plot_id,
-                                 # grower,originator,
-                                 stage,stage_lev,region,region_lev),
-                             # ][cnt_trait>1,
-                               # ][capacity_request_id==62488,
-                               ][!is.na(product_name),
-                                 ][prod_type=='Commercial',
-                                   ] 
+  # ][questioncode %in% v_questioncode,
+  #     ][!(questioncode %in% c('PLTDT','ACHDT')),
+][,
+  # .(cnt_trait=.N,multi_trait=paste0(unique(value),collapse=","),
+  .(cnt_trait=.N,multi_trait=paste0(value,collapse=","),  # keep all values
+    v_trait=round(mean(as.numeric(value),na.rm = TRUE),2)
+  ),.(regional_hub,crop_material_stage,cms,
+      # capacity_request_id,
+      crops,maturity,organization,season,country,
+      #market,
+      planting_year,
+      # set_name,
+      # iscontrol,
+      owners,
+      state,county,
+      # sub_site_id,
+      field_name,homesite_name,
+      # br_loc_ref_id,grower_name,
+      # ese_deactivationreason,
+      #  ese_deactivationreason_coded,ea_isdeactivated,isdeactivated_dsr,isdeactivated_qaqc,reason_dsr,reason_qaqc,
+      questioncode,
+      unit,
+      # ese_isdeactivated,
+      ###entryid,sets_material_id,
+      # origin,pedigree,
+      product_name,brand_name,
+      prod_type,
+      #cm_rm,
+      product_rm,
+      stack_abbreviation,stack_description,
+      ###plot_id,
+      # grower,originator,
+      stage,stage_lev,region,region_lev),
+  # ][cnt_trait>1,
+  # ][capacity_request_id==62488,
+][!is.na(product_name),
+][prod_type=='Commercial',
+] 
 
 
 trait_file <- 'velocity_product_performance_detail.txt'
 fwrite(entry_dt_trait,paste0(app_dir,'/',trait_file),sep="\t")
 
+
+put_latest(trait_file,app_dir)
+
+ 
 
 
