@@ -1,1 +1,1 @@
-https://meet.google.com/qmj-vgab-fxv?authuser=0&hl=en
+https://meet.google.com/ose-dmsq-xcz?authuser=0&hl=en
