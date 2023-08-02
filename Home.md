@@ -1,3 +1,6 @@
+Error in sqlInterpolate(ANSI(), entry_sql, crop = SQL(interpolated_crop),  : 
+  object 'planting_year' not found
+
 with tt1 as (
 select distinct 
 cr.capacity_request_id
