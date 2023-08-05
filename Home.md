@@ -1,5 +1,9 @@
 unique(temp_merge_trait[temp_merge_trait$crops %in% c("Corn", "Soybeans"), .(crops, uomcode)])
 
+   crops   uomcode
+1:  Corn       PCT
+2:  Corn KG_PER_HL
+
 
 temp_test_merge <- merge(
   temp_merge_trait[crops %in% c("Corn", "Soybeans") & region == "NA"],
