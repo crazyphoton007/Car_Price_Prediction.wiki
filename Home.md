@@ -21,3 +21,12 @@ temp_test_merge <- merge(
   by.y=c("crop","unit_old")
 )
 dim(temp_test_merge)
+
+temp_test_merge_corn <- merge(
+  temp_merge_trait[crops == "Corn" & region == "NA"],
+  unit_dt[crop == "Corn" & region == "NA"],
+  by.x=c("crops", "uomcode"),
+  by.y=c("crop", "unit_old")
+)
+dim(temp_test_merge_corn)
+
