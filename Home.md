@@ -1,1 +1,3 @@
 subset(entry_dt_1, crops %in% c("Corn", "Soybeans") & (ea_isdeactivated=='true' | ea_isdeactivated=='True'))
+
+Empty data.table (0 rows and 59 cols): answermethod,regional_hub,crop_material_stage,capacity_request_id,crops,maturity...
