@@ -6,6 +6,13 @@ unique(temp_merge_trait[temp_merge_trait$crops %in% c("Corn", "Soybeans"), .(cro
 
 unique(unit_dt[unit_dt$crop %in% c("Corn", "Soybeans") & region == "NA", .(crop, unit_old)])
 
+   crop             unit_old
+1:     Corn              Percent
+2:     Corn     Quintals/Hectare
+3:     Corn Kilograms/Hectoliter
+4: Soybeans              Percent
+5: Soybeans     Quintals/Hectare
+
 
 temp_test_merge <- merge(
   temp_merge_trait[crops %in% c("Corn", "Soybeans") & region == "NA"],
