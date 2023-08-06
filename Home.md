@@ -2,7 +2,9 @@ unit_dt <- rbind(unit_dt, missing_data)
 second_merge <- merge(first_merge, unit_dt, by.x=c("region","crops","uomcode"), by.y=c("region","crop","unit_old"))
 unique(second_merge$crops)
 
-
+unit_dt <- rbind(unit_dt, missing_data)
+Error in rbindlist(l, use.names, fill, idcol) : 
+  Item 2 has 3 columns, inconsistent with item 1 which has 5 columns. To fill missing columns use fill=TRUE.
 
 
 ****************************************
