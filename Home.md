@@ -1,12 +1,11 @@
-soybeans_uomcodes <- unique(first_merge[first_merge$crops == 'Soybeans',]$uomcode)
-corn_uomcodes <- unique(first_merge[first_merge$crops == 'Corn',]$uomcode)
-
-
-soybeans_match <- unique(unit_dt[unit_dt$unit_old %in% soybeans_uomcodes,]$unit_old)
-corn_match <- unique(unit_dt[unit_dt$unit_old %in% corn_uomcodes,]$unit_old)
-
-print(soybeans_match)
-print(corn_match)
+> soybeans_uomcodes <- unique(first_merge[first_merge$crops == 'Soybeans',]$uomcode)
+> corn_uomcodes <- unique(first_merge[first_merge$crops == 'Corn',]$uomcode)
+> soybeans_match <- unique(unit_dt[unit_dt$unit_old %in% soybeans_uomcodes,]$unit_old)
+> corn_match <- unique(unit_dt[unit_dt$unit_old %in% corn_uomcodes,]$unit_old)
+> print(soybeans_match)
+character(0)
+> print(corn_match)
+character(0)
 
 
 # Example for adding a record
