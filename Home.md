@@ -1,3 +1,13 @@
+
+> missing_data <- data.frame(
++     region = "NA", # replace with appropriate region or a vector of regions if multiple
++     crop = c("Soybeans", "Corn"),
++     unit_old = c(soybeans_uomcodes, corn_uomcodes),
++     # Include any other necessary columns here and fill with appropriate values
++ )
+Error in data.frame(region = "NA", crop = c("Soybeans", "Corn"), unit_old = c(soybeans_uomcodes,  : 
+  argument is missing, with no default
+***********************
 soybeans_uomcodes <- unique(first_merge[first_merge$crops == 'Soybeans',]$uomcode)
 corn_uomcodes <- unique(first_merge[first_merge$crops == 'Corn',]$uomcode)
 
