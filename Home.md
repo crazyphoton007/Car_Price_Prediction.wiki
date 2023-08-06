@@ -1,4 +1,11 @@
+unit_dt <- rbind(unit_dt, missing_data)
+second_merge <- merge(first_merge, unit_dt, by.x=c("region","crops","uomcode"), by.y=c("region","crop","unit_old"))
+unique(second_merge$crops)
 
+
+
+
+****************************************
 > missing_data <- data.frame(
 +     region = "NA", # replace with appropriate region or a vector of regions if multiple
 +     crop = c("Soybeans", "Corn"),
