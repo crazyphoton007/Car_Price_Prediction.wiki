@@ -1,11 +1,18 @@
-> soybeans_uomcodes <- unique(first_merge[first_merge$crops == 'Soybeans',]$uomcode)
-> corn_uomcodes <- unique(first_merge[first_merge$crops == 'Corn',]$uomcode)
-> soybeans_match <- unique(unit_dt[unit_dt$unit_old %in% soybeans_uomcodes,]$unit_old)
-> corn_match <- unique(unit_dt[unit_dt$unit_old %in% corn_uomcodes,]$unit_old)
-> print(soybeans_match)
-character(0)
-> print(corn_match)
-character(0)
+soybeans_uomcodes <- unique(first_merge[first_merge$crops == 'Soybeans',]$uomcode)
+corn_uomcodes <- unique(first_merge[first_merge$crops == 'Corn',]$uomcode)
+
+print(soybeans_uomcodes)
+print(corn_uomcodes)
+
+missing_data <- data.frame(
+  region = "YOUR_REGION", # replace with appropriate region or a vector of regions if multiple
+  crop = c("Soybeans", "Corn"),
+  unit_old = c(soybeans_uomcodes, corn_uomcodes),
+  # Include any other necessary columns here and fill with appropriate values
+)
+
+print(missing_data)
+
 
 
 # Example for adding a record
