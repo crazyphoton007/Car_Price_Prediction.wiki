@@ -5,6 +5,30 @@ c.	Cotton: Deltapine
 d.	Wheat: Wesbred
 e.	Canola: Dekalb
 
+***************************
+# List of allowed brands for each crop
+allowed_brands <- list(
+  Corn = c("Dekalb", "Channel"),
+  Soybean = c("Asgrow", "Channel", "Deklab"),
+  Cotton = c("Deltapine"),
+  Wheat = c("Wesbred"),
+  Canola = c("Dekalb")
+)
+
+# Check each crop
+for (crop in names(allowed_brands)) {
+  # Get the data for this crop
+  crop_data <- second_merge[second_merge$crops == crop,]
+  
+  # Check if all the brands in the data are in the list of allowed brands
+  if (all(crop_data$brand %in% allowed_brands[[crop]])) {
+    print(paste(crop, "data is correct"))
+  } else {
+    print(paste(crop, "data contains brands not in the allowed list"))
+  }
+}
+***********************************************
+
 
 > str(log_df)
 Classes ‘data.table’ and 'data.frame':	4753 obs. of  4 variables:
