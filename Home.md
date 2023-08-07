@@ -15,18 +15,20 @@ allowed_brands <- list(
   Canola = c("Dekalb")
 )
 
-# Check each crop
+# Initialize an empty data frame to store the results
+filtered_data <- data.frame()
+
+# Extract data for each crop
 for (crop in names(allowed_brands)) {
-  # Get the data for this crop
-  crop_data <- second_merge[second_merge$crops == crop,]
+  # Get the data for this crop and the allowed brands
+  crop_data <- subset(second_merge, crops == crop & brand %in% allowed_brands[[crop]])
   
-  # Check if all the brands in the data are in the list of allowed brands
-  if (all(crop_data$brand %in% allowed_brands[[crop]])) {
-    print(paste(crop, "data is correct"))
-  } else {
-    print(paste(crop, "data contains brands not in the allowed list"))
-  }
+  # Append to the results data frame
+  filtered_data <- rbind(filtered_data, crop_data)
 }
+
+# Now, filtered_data contains only the rows for the specified brands of each crop.
+
 ***********************************************
 
 
