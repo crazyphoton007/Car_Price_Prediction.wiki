@@ -15,3 +15,7 @@ if(length(key) == 1) {
     stop("mutiple week data available")
 }
 return(key)
+
+
+Quitting from lines 583-646 (Corn_Commercial_Report.Rmd) 
+Error in if (grepl("^s3://", x)) { : argument is of length zero
