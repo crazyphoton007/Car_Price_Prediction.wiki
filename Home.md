@@ -8,13 +8,16 @@ date_to_week_mapping <- s3read_using(
 
 generate_current_week_filename <- function(bucket = "bay-breeding-np-nadit-635590664227", folder, date_to_week_mapping) {
   
+  # date_to_week_mapping$date <- lubridate::mdy(date_to_week_mapping$date)
   this_week <- date_to_week_mapping %>%
     filter(
-      date == format(Sys.time(), "%Y-%m-%d")
-    )
+      date == format(Sys.time(), "%Y-%m-%d"))
 
+    
 
-  this_week <- this_week[1, 2]
+  # this_week <- this_week[1, 2]
+  
+ 
   ####################################################################################
   # overwrite this week for testing. To DO: this line will be comment out
   # this_week <- "week99"
@@ -32,7 +35,9 @@ generate_current_week_filename <- function(bucket = "bay-breeding-np-nadit-63559
     stop("mutiple week data available")
   }
   return(key)
+
 }
+ 
 
 file_name <- generate_current_week_filename(folder = "projects/nabd/commercial_report/corn/corn_H2H_2023_weeklydata/",
                                             date_to_week_mapping = date_to_week_mapping)
@@ -56,3 +61,8 @@ df<- data.table(s3read_using(FUN = read.csv,
               stringsAsFactors = F,
               )
               )
+
+#df <- df[0, ]
+df <- df[Yld_Diff_Less100_flag == T]
+df.d.p <- df[BRAND_GROUP_H == 'Dekalb' & BRAND_GROUP_C == 'Pioneer']
+df.rm.d.p <- generate_summary_tables(df.d.p, by = "Prod_RM_Group")
