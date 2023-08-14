@@ -1,7 +1,4 @@
-> print(nrow(this_week))
-[1] 1
-> print(head(this_week))
-        date    week
-1 2023-08-13 week0-1
-> print(class(this_week))
-[1] "data.frame"
+Quitting from lines 583-654 (Corn_Commercial_Report.Rmd) 
+Error in generate_current_week_filename(folder = "projects/nabd/commercial_report/corn/corn_H2H_2023_weeklydata/",  : 
+  mutiple week data available
+Calls: <Anonymous> ... withVisible -> eval -> eval -> generate_current_week_filename
