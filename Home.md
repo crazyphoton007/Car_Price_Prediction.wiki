@@ -24,7 +24,6 @@ mat_table = function(dataframe,y){
 
 }
 
-************************
 
 # commercial product age plot
 age_table = function(dataframe){
@@ -48,3 +47,4 @@ age_table = function(dataframe){
   }
  
 }
+```
