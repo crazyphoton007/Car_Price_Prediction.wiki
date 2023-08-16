@@ -1,50 +1,48 @@
-# commercial product rm plot
-mat_table = function(dataframe,y){
-  if(nrow(dataframe) == 0) {
-    message <- paste0("No data available by product MG in ", y, ", number of location < 5")
-  } else if(nrow(generate_summary_tables(dfS.three.years)$RM) == 0 & y == "2020-2023") {
-    message <- paste0("No data available by product MG in ", "2020-2023", ", number of location < 5")
-  } else {
-    h1 <- paste(y,"Product Maturity Group Data",sep=" ")
-    myheader <- c(h1 = 7)
-    names(myheader) <- c(h1)
-    dataframe <- dataframe[order(dataframe$Prod_RM_Group),]
-    dataframe$yld_adv_mat <- round(dataframe$yld_adv_mat,1) 
-    dataframe$win_rate_mat <- round(dataframe$win_rate_mat,1)
-    dataframe$check_yield_mat <- round(dataframe$check_yield_mat,1)
-    dataframe <- subset(dataframe,select = -comp_grp_mat)
-    setnames(dataframe,c("Product RM Group","Yield Advantage","Win Percentage","Num of Comparisons","Comparisons Won","Num of Locs","Check Yield"))
-    setcolorder(dataframe,c(1,6,4,5,7,2,3))
-    last_row = nrow(dataframe)
-    kable(dataframe,row.names = FALSE)%>% kable_styling(bootstrap_options=c("striped","hover","condensed","hold_position",full_width = F, font_size = 0.3)) %>% 
-    add_header_above(header = myheader, bold = T, background = "myblue3") %>% 
-             column_spec(2:6,width = "6em") %>%   column_spec(1,width = "6em",border_left = TRUE) %>% column_spec(3,width = "7em") %>% 
-             column_spec(7,width = "5em",border_right = TRUE) %>%  row_spec(0,bold = T) %>% row_spec(last_row,bold = TRUE,color = 'blue')
-  } 
-
-}
-
-
-# commercial product age plot
-age_table = function(dataframe){
-  if(nrow(dataframe) == 0) {
-    message <- paste0("No data available by product Age in ", "2023", ", number of location < 5")
-  } else {
-    dataframe <- subset(dataframe,PROJECTED_AGE != "",select = -comp_grp)
-    dataframe$PROJECTED_AGE <- as.factor(dataframe$PROJECTED_AGE)
-    #dataframe$PROJECTED_AGE<- factor(dataframe$PROJECTED_AGE, levels = c("1","2","3","4","5","6","7+"))
-    dataframe <- dataframe[order(dataframe$PROJECTED_AGE),]
-    setnames(dataframe,c("Age","Yield Advantage","Win Percentage","Num of Comparisons","Comparisons Won","Num of Locs","Check Yield"))
-    setcolorder(dataframe,c(1,6,4,5,7,2,3))
-    kable(dataframe,row.names = FALSE)%>% kable_styling(bootstrap_options = c("striped", "hover", "condensed","hold_position",full_width = F,stripe_color = "gray")) %>%
-                          add_header_above(c("2023 Product Age Data"=7), bold = T, background = "myblue3") %>% 
-                          row_spec(0,bold = T) %>% 
-                          column_spec(2:4,width = "6em") %>%
-                          column_spec(3,width = "7em") %>%
-                          column_spec(5:6,width = "5.5em") %>%
-                          column_spec(1,width = "3em",border_left = TRUE) %>%
-                          column_spec(7,width = "5em",border_right = TRUE)
+# from raw data to summarized table
+generate_summary_tables <- function(.df, age = FALSE) {
+  .df$Prod_RM_Group <- gsub("'","",.df$Prod_RM_Group)
+  .df.yld <- data.table(.df %>% filter(Yld_Diff_Less15_flag == T))
+  .df.total <- list("Total",mean(.df.yld$Yield_Diff),(sum(.df.yld$Win_Lose)/length(.df.yld$Win_Lose)*100),
+                 length(.df.yld$Yield_Diff),sum(.df.yld$Win_Lose),length(unique(.df.yld$BR_FIELD_NAME)),
+                 mean(.df.yld$YIELD_H))
+  .df.yld[,c('yld_adv_sls','win_rate_sls','data_points','comparisons_won','num_of_locations','check_yield') := 
+         list(mean(Yield_Diff, na.rm = TRUE), 
+              sum(Win_Lose)/length(Win_Lose)*100,
+              length(Yield_Diff),sum(Win_Lose),length(unique(BR_FIELD_NAME)),mean(YIELD_H)),
+          by = 'REGION_NAME']
+  .df.sls <- unique(.df.yld[, list(REGION_NAME, yld_adv_sls,win_rate_sls, data_points,comparisons_won, num_of_locations, check_yield)])
+  .df.sls <- rbind(.df.sls,.df.total)
+  .df.sls$yld_adv_sls <- round(.df.sls$yld_adv_sls,1) 
+  .df.sls$win_rate_sls <- round(.df.sls$win_rate_sls,1)
+  .df.sls$check_yield <- round(.df.sls$check_yield,1)
+  .df.sls<- .df.sls[num_of_locations >=5] %>% mutate(comp_grp = cut(num_of_locations,breaks=c(5,11,26,51,100,999999999),include.lowest = T, labels = c(1,2,3,4,5)))
+  
+  .df.yld.mat <-.df.yld[,c('yld_adv_mat','win_rate_mat','data_points_mat','comparisons_won_mat','num_of_locations_mat',
+  'check_yield_mat') := list(mean(Yield_Diff, na.rm = TRUE), 
+                sum(Win_Lose)/length(Win_Lose)*100,
+                length(Yield_Diff), sum(Win_Lose),length(unique(BR_FIELD_NAME)),mean(YIELD_H)),
+            by = 'Prod_RM_Group']
+  .df.mat <- unique(.df.yld.mat[,list(Prod_RM_Group, yld_adv_mat,win_rate_mat, data_points_mat,comparisons_won_mat, num_of_locations_mat,check_yield_mat)])
+  .df.mat$yld_adv_mat <- round(.df.mat$yld_adv_mat,1) 
+  .df.mat$win_rate_mat <- round(.df.mat$win_rate_mat,1)
+  .df.mat$check_yield_mat <- round(.df.mat$check_yield_mat,1)
+  .df.mat <- rbind(.df.mat,.df.total)
+  .df.mat<- .df.mat[num_of_locations_mat >=5] %>% mutate(comp_grp_mat = cut(num_of_locations_mat,breaks=c(5,11,26,51,100,999999999),include.lowest = T, labels = c(1,2,3,4,5)))
+  
+  if (age) {
+    .df.age <-.df.yld[,c('yld_adv_age','win_rate_age','data_points_age','comparisons_won_age','num_of_locations_age',
+'check_yield_age') := list(mean(Yield_Diff, na.rm = TRUE), 
+              sum(Win_Lose)/length(Win_Lose)*100,
+              length(Yield_Diff), sum(Win_Lose),length(unique(BR_FIELD_NAME)),mean(YIELD_H)),
+          by = 'PROJECTED_AGE']
+    .df.age <- .df.age[PROJECTED_AGE %in% c(0,1,2,3,4,5)]
+    .df.age <- unique(.df.age[,list(PROJECTED_AGE, yld_adv_age,win_rate_age, data_points_age,comparisons_won_age, num_of_locations_age,check_yield_age)])
+    .df.age$yld_adv_age <- round(.df.age$yld_adv_age,1) 
+    .df.age$win_rate_age<- round(.df.age$win_rate_age,1)
+    .df.age$check_yield_age <- round(.df.age$check_yield_age,1)
+    .df.age<- .df.age[num_of_locations_age >=5] %>% mutate(comp_grp = cut(num_of_locations_age,breaks=c(5,11,26,51,100,999999999),include.lowest = T, labels = c(1,2,3,4,5)))
+    return(list("region" = .df.sls, "RM" = .df.mat, "age" = .df.age))
   }
- 
+  return(list("region" = .df.sls, "RM" = .df.mat))
 }
 ```
