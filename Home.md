@@ -79,3 +79,6 @@ if("MST_Diff" %in% names(df.previous)){
 
 df.previous.d.p <- df.previous[BRAND_GROUP_H == 'Dekalb' & BRAND_GROUP_C == 'Pioneer']
 df.rm.previous.d.p <- generate_summary_tables(df.previous.d.p, "Prod_RM_Group")
+
+
+Error in `[.data.table`(.df, , `:=`(c("yld_adv_sls", "moisture_adv_sls", : object 'MST_Diff' not found
