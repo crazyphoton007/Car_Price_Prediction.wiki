@@ -3,3 +3,7 @@ bq_table_upload(
   h2h.match.df.final2, 
   write_disposition = "WRITE_TRUNCATE"
 )
+
+
+Error in is.string(dataset) : 
+  argument "dataset" is missing, with no default
