@@ -1,14 +1,19 @@
-> bq_table_create('bcs-breeding-nam-data-team.tmp_dataset1.na_corn_p4_cm_by_field_h2h_daily', fields = h2h.match.df.final2)
-<bq_table> bcs-breeding-nam-data-team.tmp_dataset1.na_corn_p4_cm_by_field_h2h_daily
+project_id <- "your-project-id"
+dataset_id <- "tmp_dataset1"
+table_id <- "na_corn_p4_cm_by_field_h2h_daily"
+billing <- project_id  # Typically the billing project is the same as your project_id, but can be different
 
-> bq_table_upload('bcs-breeding-nam-data-team.tmp_dataset1.na_corn_p4_cm_by_field_h2h_daily', h2h.match.df.final2)
-Running job 'bcs-breeding-nam-data-team.job_9f1-ni13N1v-V7WH1REukUilFgTv.US' [-]  2s
-Complete
-Input:  334.22 kB
-Output: 110.58 kB
+# Assuming h2h.match.df.final2 is the dataframe you want to upload
+job <- bigrquery::insert_upload_job(
+  project = billing,
+  dataset = dataset_id,
+  table = table_id,
+  data = h2h.match.df.final2,
+  write_disposition = "WRITE_TRUNCATE"  # This will overwrite the existing table
+)
 
+# Wait for the job to complete
+bigrquery::wait_for(job)
 
-> bq_table_upload('bcs-breeding-nam-data-team.tmp_dataset1.na_corn_p4_cm_by_field_h2h_daily', h2h.match.df.final2)
-Error: Already Exists: Table bcs-breeding-nam-data-team:tmp_dataset1.na_corn_p4_cm_by_field_h2h_daily [duplicate]
 
 
