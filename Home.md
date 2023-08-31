@@ -1,1 +1,2 @@
-Error: Error while reading data, error message: JSON table encountered too many errors, giving up. Rows: 1; errors: 1. Please look into the errors[] collection for more details. [invalid]
+# Try uploading just the first 10 rows
+bq_table_upload(bq_table(project_id, dataset_id, table_id), head(h2h.match.df.final2, 10), write_disposition = "WRITE_TRUNCATE")
