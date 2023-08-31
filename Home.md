@@ -1,2 +1,5 @@
-# Try uploading just the first 10 rows
-bq_table_upload(bq_table(project_id, dataset_id, table_id), head(h2h.match.df.final2, 10), write_disposition = "WRITE_TRUNCATE")
+bq_table_upload(
+  bq_table('bcs-breeding-nam-data-team.tmp_dataset1.na_corn_p4_cm_by_field_h2h_daily'), 
+  h2h.match.df.final2, 
+  write_disposition = "WRITE_TRUNCATE"
+)
