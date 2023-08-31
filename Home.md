@@ -1,19 +1,25 @@
-project_id <- "your-project-id"
+library(bigrquery)
+
+project_id <- "bcs-breeding-nam-data-team"
 dataset_id <- "tmp_dataset1"
 table_id <- "na_corn_p4_cm_by_field_h2h_daily"
-billing <- project_id  # Typically the billing project is the same as your project_id, but can be different
+full_table_id <- paste(project_id, dataset_id, table_id, sep = ":")
 
-# Assuming h2h.match.df.final2 is the dataframe you want to upload
-job <- bigrquery::insert_upload_job(
-  project = billing,
-  dataset = dataset_id,
-  table = table_id,
-  data = h2h.match.df.final2,
-  write_disposition = "WRITE_TRUNCATE"  # This will overwrite the existing table
-)
+# Check if table exists
+table_exists <- bq_table_exists(bq_table(project_id, dataset_id, table_id))
 
-# Wait for the job to complete
-bigrquery::wait_for(job)
-
-
-
+# If table exists, check if it's empty
+if (table_exists) {
+    num_rows <- bq_table_num_rows(bq_table(project_id, dataset_id, table_id))
+    if (num_rows > 0) {
+        # Overwrite the table if it's not empty
+        bq_table_upload(bq_table(project_id, dataset_id, table_id), h2h.match.df.final2, write_disposition = "WRITE_TRUNCATE")
+    } else {
+        # Just upload the data if the table is empty
+        bq_table_upload(bq_table(project_id, dataset_id, table_id), h2h.match.df.final2)
+    }
+} else {
+    # Create and upload the data if the table doesn't exist
+    bq_table_create(full_table_id)
+    bq_table_upload(bq_table(project_id, dataset_id, table_id), h2h.match.df.final2)
+}
