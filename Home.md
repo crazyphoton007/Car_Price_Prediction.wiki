@@ -1,50 +1,98 @@
-> library(rmarkdown)
-> 
-> library(aws.s3)
-> library(tidyverse)
-> Sys.setenv(TZ = "America/Chicago")
-> date_to_week_mapping <- s3read_using(
-+   read.csv,
-+   bucket = "bay-breeding-np-nadit-635590664227",
-+   object = "projects/nabd/commercial_report/corn/inputfiles/commercial_2023/corn_date_to_week_mapping.csv",
-+   stringsAsFactors = F
-+ )
-> this_week <- date_to_week_mapping %>%
-+   filter(
-+     date == format(Sys.time(), "%Y-%m-%d")
-+   )
-> # this_week <- this_week[1, 2]
-> 
-> # overwrite this week for testing : WARNING - make sure to comment this out
-> this_week <- "week99"
-> 
-> st=format(Sys.time(), "%b_%d_%Y")
-> outfile = paste0("NA_2023_Corn_Commercial_Product_Performance_Report_RM2_2_",st, "_", this_week, ".pdf")
-> rmarkdown::render("commercial-report_rm2_2_with_comment.Rmd", output_format = "pdf_document",
-+                   output_file = paste0("outputfiles_2023/commercial_2023/", outfile),
-+                   envir = new.env())
+install.packages("ggpubr", repos = "https://cran.rstudio.com/", type = "source")
+Warning in install.packages :
+  unable to access index for repository https://cran.us.r-project.org/src/contrib:
+  cannot open URL 'https://cran.us.r-project.org/src/contrib/PACKAGES'
+Installing package into ‘/usr/local/lib/R/site-library’
+(as ‘lib’ is unspecified)
+also installing the dependencies ‘nloptr’, ‘pbkrtest’, ‘lme4’, ‘car’, ‘rstatix’
 
-
-processing file: commercial-report_rm2_2_with_comment.Rmd
-  |.                                                                                                                                                                             |   0%
-   inline R code fragments
-
-  |.                                                                                                                                                                             |   1%
-label: setup (with options) 
-List of 1
- $ include: logi FALSE
-
-Continue the installation anyway? (Y/N) y
-trying URL 'https://yihui.org/tinytex/TinyTeX-1.tar.gz'
-Content type 'application/octet-stream' length 92211927 bytes (87.9 MB)
+trying URL 'https://cran.rstudio.com/src/contrib/nloptr_2.0.3.tar.gz'
+Content type 'application/x-gzip' length 2219877 bytes (2.1 MB)
 ==================================================
-downloaded 87.9 MB
+downloaded 2.1 MB
 
-tlmgr: setting option sys_bin to /home/ubuntu/.local/bin.
-tlmgr: updating /home/ubuntu/.TinyTeX/tlpkg/texlive.tlpdb
-tlmgr: setting default package repository to https://mirrors.mit.edu/CTAN/systems/texlive/tlnet
-tlmgr: updating /home/ubuntu/.TinyTeX/tlpkg/texlive.tlpdb
-tlmgr: package repository https://mirrors.mit.edu/CTAN/systems/texlive/tlnet (verified)
-tlmgr: no updates available
-Quitting from lines 44-75 (commercial-report_rm2_2_with_comment.Rmd) 
-Error in library(gridExtra) : there is no package called 'gridExtra'
+trying URL 'https://cran.rstudio.com/src/contrib/pbkrtest_0.5.2.tar.gz'
+Content type 'application/x-gzip' length 75295 bytes (73 KB)
+==================================================
+downloaded 73 KB
+
+trying URL 'https://cran.rstudio.com/src/contrib/lme4_1.1-34.tar.gz'
+Content type 'application/x-gzip' length 2948976 bytes (2.8 MB)
+==================================================
+downloaded 2.8 MB
+
+trying URL 'https://cran.rstudio.com/src/contrib/car_3.1-2.tar.gz'
+Content type 'application/x-gzip' length 579829 bytes (566 KB)
+==================================================
+downloaded 566 KB
+
+trying URL 'https://cran.rstudio.com/src/contrib/rstatix_0.7.2.tar.gz'
+Content type 'application/x-gzip' length 405256 bytes (395 KB)
+==================================================
+downloaded 395 KB
+
+trying URL 'https://cran.rstudio.com/src/contrib/ggpubr_0.6.0.tar.gz'
+Content type 'application/x-gzip' length 1941659 bytes (1.9 MB)
+==================================================
+downloaded 1.9 MB
+
+* installing *source* package ‘nloptr’ ...
+** package ‘nloptr’ successfully unpacked and MD5 sums checked
+** using staged installation
+checking whether the C++ compiler works... yes
+checking for C++ compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether the compiler supports GNU C++... yes
+checking whether g++ -std=gnu++14 accepts -g... yes
+checking for g++ -std=gnu++14 option to enable C++11 features... none needed
+checking how to run the C++ preprocessor... g++ -std=gnu++14 -E
+checking whether the compiler supports GNU C++... (cached) yes
+checking whether g++ -std=gnu++14 accepts -g... (cached) yes
+checking for g++ -std=gnu++14 option to enable C++11 features... (cached) none needed
+checking for pkg-config... /usr/bin/pkg-config
+checking if pkg-config knows NLopt... no
+checking for cmake... no
+
+------------------ CMAKE NOT FOUND --------------------
+
+CMake was not found on the PATH. Please install CMake:
+
+ - sudo yum install cmake          (Fedora/CentOS; inside a terminal)
+ - sudo apt install cmake          (Debian/Ubuntu; inside a terminal).
+ - sudo pacman -S cmake            (Arch Linux; inside a terminal).
+ - sudo brew install cmake         (MacOS; inside a terminal with Homebrew)
+ - sudo port install cmake         (MacOS; inside a terminal with MacPorts)
+
+Alternatively install CMake from: <https://cmake.org/>
+
+-------------------------------------------------------
+
+ERROR: configuration failed for package ‘nloptr’
+* removing ‘/usr/local/lib/R/site-library/nloptr’
+Warning in install.packages :
+  installation of package ‘nloptr’ had non-zero exit status
+ERROR: dependency ‘nloptr’ is not available for package ‘lme4’
+* removing ‘/usr/local/lib/R/site-library/lme4’
+Warning in install.packages :
+  installation of package ‘lme4’ had non-zero exit status
+ERROR: dependency ‘lme4’ is not available for package ‘pbkrtest’
+* removing ‘/usr/local/lib/R/site-library/pbkrtest’
+Warning in install.packages :
+  installation of package ‘pbkrtest’ had non-zero exit status
+ERROR: dependencies ‘pbkrtest’, ‘lme4’ are not available for package ‘car’
+* removing ‘/usr/local/lib/R/site-library/car’
+Warning in install.packages :
+  installation of package ‘car’ had non-zero exit status
+ERROR: dependency ‘car’ is not available for package ‘rstatix’
+* removing ‘/usr/local/lib/R/site-library/rstatix’
+Warning in install.packages :
+  installation of package ‘rstatix’ had non-zero exit status
+ERROR: dependency ‘rstatix’ is not available for package ‘ggpubr’
+* removing ‘/usr/local/lib/R/site-library/ggpubr’
+Warning in install.packages :
+  installation of package ‘ggpubr’ had non-zero exit status
+
+The downloaded source packages are in
+	‘/tmp/RtmpUIUCzj/downloaded_packages’
