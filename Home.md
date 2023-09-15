@@ -1,2 +1,44 @@
-The project I'm going to talk about here is a project that actually delivering on this project was what got me in good shape at Amazon. So When worked at Amazon on the notification team in data science , so  there I understand how notification impact growth, that is the main thing we wanted to use notification to get more people to come back to Alexa. That is our key thing. And um one of the things that's kind of tricky about notifications right, like if you send more notifications you get more growth right but it is kind of trade off right because like if you send too much then  people are going be like spammy and then they turned off notification and then they actually come back less because they are not getting that nudges to come back anymore right and because they just feel it is spammy. So one of the things I worked on in this process was like we didn't have a way we didn't have that
-counterweight metric right, we knew how much notifications were causing growth but we didn't know like the spammy side like how much it was impacting um settings, like how much people are turning off settings. So that they turned off so we cannot reach them anymore. So there is a possibility to work on notification quality. So that was the problem statement then I worked with data Science team where I can get this data but this data must be in database right like in a production database somewhere that I need to get all those settings and then I scrape all of that into a data lake that was the early process to understanding these settings. But it was more complex as well because we weren't just looking at um like push notifications we were looking at push, sms, and email so all three of them and they had different like settings and different things going on with them and we had to comeup with rules right, with email they can unsubscribe that's one way they can become unreachable because they don't want to get reached but the other thing could be email can die it will bounce back.  SO we have find the unreachability number and then the actual part comes i.e coding and sql, that sql was massive and once we got the  database ready we did A/B testing framework, when the people who were experimenting on notifications now they were not just looking growth they also looking at reachability, so they ere looking both numbers together because we don't  spam because the reachability goes down, its like counter metric right so that we got clearer picture of the whole environment. So yeah that was the project I worked on that really had a pretty substantial impact on how notifications were sent at Amazon 
+
+
+At Amazon Health, I was involved in a project where I developed and implemented statistical models using the R language to analyze large healthcare datasets. The goal of the project was to derive meaningful insights from the data and contribute to evidence-based decision-making in the healthcare domain.
+
+Using R, I applied various statistical techniques to the datasets, such as regression analysis, hypothesis testing, and clustering algorithms, to uncover patterns, correlations, and trends in the data. This analysis helped identify key factors impacting patient outcomes, resource allocation, and healthcare efficiency.
+
+In addition to the statistical modeling, I created interactive dashboards and visualizations using R packages like ggplot2 and Shiny. These dashboards allowed stakeholders to explore and interact with the data visually, gaining deeper insights and facilitating data-driven presentations. The visualizations helped to communicate complex information in a clear and understandable manner.
+
+To automate the reporting process and ensure timely delivery of key metrics and insights, I utilized R Markdown and R scripts to create automated reports. With the help of  these tools, I reduced manual effort significantly, enabling efficient generation of reports with up-to-date information.
+
+The results of the project were highly valuable for Amazon Health. The statistical models and analyses I implemented actionable insights that contributed to optimizing patient outcomes, resource allocation, and overall healthcare delivery efficiency. The interactive dashboards and visualizations enhanced stakeholder engagement and facilitated informed decision-making. The automated reports increased productivity and ensured stakeholders received timely and accurate information for critical decision-making processes.
+
+Overall, my contributions to the project at Amazon Health utilizing R language and related tools which gives actionable insights, improved data exploration, and enhanced reporting processes, which ultimately provides better healthcare outcomes.
+
+which type of dataset you worked?
+I worked with large healthcare datasets. These datasets consist of various types of healthcare-related information, such as patient demographics, medical records, diagnoses, treatments, medications, laboratory results, and healthcare facility data.
+
+The datasets contained a wide range of variables and attributes, capturing information on patients' health conditions, treatments received, healthcare providers, and other relevant factors. The size of the datasets necessitated robust data management and analysis techniques to derive meaningful insights.
+
+However, the focus was consistently on utilizing healthcare-related data to derive insights and contribute to improving healthcare delivery and patient outcomes.
+
+What are the challenges you have faced?
+
+I have faced several  challenges that have shaped my skills and capabilities. One significant challenge I encountered was handling large and complex healthcare datasets. With vast amounts of data coming from diverse sources, such as patient records, healthcare providers, and operational systems, managing and analyzing this information required robust infrastructure and efficient data processing techniques.
+
+Additionally, ensuring data privacy and security has been a critical concern. Working with sensitive healthcare data demands strict discipline to data protection regulations and implementing strong security measures to maintain patient confidentiality  with industry standards.
+
+Another challenge I faced was integrating data from multiple systems. Amazon Care utilizes various platforms and tools for different aspects of its operations, such as appointment scheduling, electronic health records, and billing. Integrating data from these different
+systems while ensuring data consistency and accuracy required effective data integration  strategies.
+
+Data quality assurance has also been a key challenge. Dealing with data inconsistencies, missing values, and data entry errors required meticulous data validation checks, cleansing processes.
+
+
+
+
+
+
+
+
+
+
+
+
+
