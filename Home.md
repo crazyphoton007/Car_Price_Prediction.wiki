@@ -1,8 +1,15 @@
-RUN echo "ubuntu ALL=NOPASSWD: ALL" >> /etc/sudoers
+> install.packages("aws.s3")
+Warning in install.packages :
+  unable to access index for repository https://cran.us.r-project.org/src/contrib:
+  cannot open URL 'https://cran.us.r-project.org/src/contrib/PACKAGES'
+Installing package into ‘/usr/local/lib/R/site-library’
+(as ‘lib’ is unspecified)
+Warning in install.packages :
+  unable to access index for repository https://cran.us.r-project.org/src/contrib:
+  cannot open URL 'https://cran.us.r-project.org/src/contrib/PACKAGES'
+Warning in install.packages :
+  package ‘aws.s3’ is not available for this version of R
 
-RUN sudo apt-get update && \
-    sudo apt-get install build-essential -y
-
-RUN R --no-save -e "install.packages(c('ggpubr', 'kableExtra', 'tinytex', 'devtools'))"
-
-RUN R --no-save -e "devtools::install_github('cvarrichio/rowr')"
+A version of this package for your version of R might be available elsewhere,
+see the ideas at
+https://cran.r-project.org/doc/manuals/r-patched/R-admin.html#Installing-packages
