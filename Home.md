@@ -1,20 +1,39 @@
- I was brought on as the Lead Data Scientist to spearhead a crucial project: improving our recommendation engine to boost sales on our e-commerce platform. Given my leadership role, managing the project and guiding my team effectively was of utmost importance.
+ubuntu@run-6527521f56af3a46ee9d1cbb-gpd9n:/mnt/bamboobridge-corn-commercial-report$ mkdir ~/.ssh
+ubuntu@run-6527521f56af3a46ee9d1cbb-gpd9n:/mnt/bamboobridge-corn-commercial-report$ chmod 700 ~/.ssh
+ubuntu@run-6527521f56af3a46ee9d1cbb-gpd9n:/mnt/bamboobridge-corn-commercial-report$ ssh-keygen -t rsa -b 4096 -C "vikasdeep.shukla.ext@bayer.com"
+Generating public/private rsa key pair.
+Enter file in which to save the key (/home/ubuntu/.ssh/id_rsa): 
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in /home/ubuntu/.ssh/id_rsa
+Your public key has been saved in /home/ubuntu/.ssh/id_rsa.pub
+The key fingerprint is:
+SHA256:LefclBz4nTUly3bVb9WB1GltiPXjw/i34miZFjUrB2k vikasdeep.shukla.ext@bayer.com
+The key's randomart image is:
++---[RSA 4096]----+
+|            .+=oO|
+|           ..o.BO|
+|          . o =+*|
+|         . E B++=|
+|        S + B.== |
+|         = = o. .|
+|          o B  ..|
+|           =..  o|
+|          o..... |
++----[SHA256]-----+
 
-The first thing I did was sit with stakeholders to understand the business goals clearly. We wanted a 20% improvement in user click-through rates over the next quarter. With the target set, I charted out a roadmap.
 
-Next, I organized a brainstorming session with my team. We dissected our existing recommendation algorithm and identified areas of improvement. One insight was that while the current model was great at understanding user behavior, it wasn't effectively factoring in seasonal trends.
+ubuntu@run-6527521f56af3a46ee9d1cbb-gpd9n:/mnt/bamboobridge-corn-commercial-report$ eval "$(ssh-agent -s)"
+Agent pid 74121
 
-I divided the project into clear tasks: data collection, data cleaning, feature engineering, model training, testing, and deployment. I assigned specific roles based on each team member's strengths. For example, Emma, who had a knack for feature engineering, took the lead on creating dynamic features that factored in seasonal trends.
-
-Weekly check-ins were crucial. Every Friday, we sat down to discuss our progress, challenges, and recalibrate our approach if needed. During one such meeting, Jake, a junior data scientist, pointed out a potential issue with data bias. This feedback allowed us to correct our course early, showcasing the importance of open communication in the team.
-
-Three months in, after rigorous testing and tweaking, we deployed the improved recommendation engine. The results? A 23% increase in click-through rates, surpassing our initial goal!
-
-This project wasn't just about improving an algorithm. It was a testament to effective project management, team collaboration, and iterative feedback loops. My role as a Lead Data Scientist was not just to dive deep into the data but also to ensure that the team was aligned, motivated, and working cohesively towards our shared goal.
-
-When you present this to your interviewer, it paints a picture of your technical proficiency, leadership skills, and an understanding of managing a team towards a common objective. Remember to tweak details or aspects of the story to resonate more closely with your actual experiences.
-
-
-
-
+ubuntu@run-6527521f56af3a46ee9d1cbb-gpd9n:/mnt/bamboobridge-corn-commercial-report$ ssh-add ~/.ssh/id_rsa
+Identity added: /home/ubuntu/.ssh/id_rsa (vikasdeep.shukla.ext@bayer.com)
+ubuntu@run-6527521f56af3a46ee9d1cbb-gpd9n:/mnt/bamboobridge-corn-commercial-report$ cat ~/.ssh/id_rsa.pub
+ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQDG30lztNW2yoAeGjMwGSuULiLM8SZ05w2nR3dtsOtGM6ZQYQle6HioFGR7RCCHRa14/O57Mrn1rycaXnNJcF9YSKGbXMMfuxM03DPzI/5vH0e7+9jUTsfFFt3JlII9AawwbDFj4DUNonUHZNWO45oqxohm3HK0ua/BwBYmJ0KLDZBqg9RTg9pK3TUiOH7EGCaprkbBs/nlpdSl+9bQ2VOdaO7bg1uOd/I4PDflifRubdcDvA58FQcI4hspU8O4gvSPyOMzUWZ5UFzI6RrhBw0WvYCXZoGQxIclw3q9h1xoaQ0OPgtKdpXcOaTtX9ROuaCsDA7fZBByK30ZNaPPCVFVoRr2lKU05DWVGy8iXZOaFMmfdgC/ksr0G1MfpcU2/EOgaJ/h6M/0IC61PadyiV7541+VmtllRD9I7QtRUyStUY1078tMzFfwhEh8eB67mqFcoik8bPRtWmpqMA8K3uPA4Z4T9CXwYr2bNXD1xkD3nUL7AQei9AvlYXwP4UlIbljnN/bY42Yd08rcVty3ig0QQz/nX0Ftxixfq019iEgCsCNLofUZpalzBC4JFnGn+fkomoN6vWpztq+CCQegg15CM5Fwj66gM0YxNnCTn7Zsl8gYEvy6K7gkLnSrDbITvKeT6Sd0IQhAxNxiTXGxEgiqgnXlhnr68YZWBJqnkJAlCQ== vikasdeep.shukla.ext@bayer.com
+ubuntu@run-6527521f56af3a46ee9d1cbb-gpd9n:/mnt/bamboobridge-corn-commercial-report$ git remote set-url origin git@github.com:bayer-int/REPOSITORY.git
+ubuntu@run-6527521f56af3a46ee9d1cbb-gpd9n:/mnt/bamboobridge-corn-commercial-report$ ssh -T git@gitgithub.com
+ssh: connect to host gitgithub.com port 22: Connection timed out
+ubuntu@run-6527521f56af3a46ee9d1cbb-gpd9n:/mnt/bamboobridge-corn-commercial-report$ ssh -T git@gitgithub.com
+ssh: connect to host gitgithub.com port 22: Connection timed out
+ubuntu@run-6527521f56af3a46ee9d1cbb-gpd9n:/mnt/bamboobridge-corn-commercial-report$
 
